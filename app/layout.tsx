@@ -24,10 +24,32 @@ const greatVibes = Great_Vibes({
   display: 'swap',
 })
 
+const SHARE_TITLE = 'Jardim da Helena · 1 aninho'
+const SHARE_DESCRIPTION =
+  'Venha celebrar com a gente! Domingo, 20 de dezembro, às 19h, no Buffet Só Folia. Confirme sua presença.'
+
+// Endereço público do site (a Vercel informa sozinha); usado para o link da imagem de compartilhamento.
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : 'http://localhost:3000'
+
+// A imagem de compartilhamento (WhatsApp, Instagram etc.) é o arquivo app/opengraph-image.jpg.
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'Jardim da Helena | 1 ano',
-  description:
-    'Você está convidado para o Jardim da Helena! Festa de 1 ano no domingo, 20 de dezembro, às 19h. Confirme sua presença.',
+  description: SHARE_DESCRIPTION,
+  openGraph: {
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
+    siteName: 'Jardim da Helena',
+    locale: 'pt_BR',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
+  },
 }
 
 export const viewport: Viewport = {
