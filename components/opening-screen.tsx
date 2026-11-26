@@ -41,7 +41,7 @@ export function OpeningScreen() {
       role="dialog"
       aria-modal="true"
       aria-label="Convite especial"
-      className={`paper-wash fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden px-6 text-center transition-all duration-[900ms] ease-out motion-reduce:transition-none ${
+      className={`paper-wash fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden px-6 text-center transition-all duration-[900ms] ease-out ${
         state === "opening" ? "pointer-events-none scale-105 opacity-0" : "opacity-100"
       }`}
     >

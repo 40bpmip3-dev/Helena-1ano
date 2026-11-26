@@ -186,10 +186,7 @@
   display: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .flutter, .wing { animation: none; }
-  .fly-layer, .burst-layer { display: none; }
-}
+
 
 @media print {
   @page { margin: 14mm; }
