@@ -7,6 +7,7 @@ import {
   CalendarCheck,
   CircleCheck,
   FileDown,
+  KeyRound,
   LogOut,
   Pencil,
   Trash2,
@@ -16,6 +17,7 @@ import {
 import { deleteRsvp, logout } from "@/app/convidados/actions"
 import { computeStats, describePerson, formatConfirmedAt, SMALL_CHILD_AGE, type Rsvp } from "@/lib/rsvp"
 import { EditDialog } from "@/components/admin/edit-dialog"
+import { PasswordDialog } from "@/components/admin/password-dialog"
 import { FloatingDecorations } from "@/components/decorations"
 
 function StatCard({ icon, value, label }: { icon: React.ReactNode; value: number; label: string }) {
@@ -38,6 +40,7 @@ function PersonIcon({ type, className }: { type: "adult" | "child"; className?: 
 
 export function GuestPanel({ rsvps, loadError }: { rsvps: Rsvp[]; loadError: string | null }) {
   const [editing, setEditing] = useState<Rsvp | null>(null)
+  const [changingPassword, setChangingPassword] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
 
@@ -66,7 +69,7 @@ export function GuestPanel({ rsvps, loadError }: { rsvps: Rsvp[]; loadError: str
             <h1 className="font-display text-4xl text-secondary">Confirmações</h1>
             <p className="font-script text-2xl text-garden-rose">Jardim da Helena · 1 ano</p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => window.print()}
@@ -74,6 +77,14 @@ export function GuestPanel({ rsvps, loadError }: { rsvps: Rsvp[]; loadError: str
             >
               <FileDown className="size-4" />
               Exportar PDF
+            </button>
+            <button
+              type="button"
+              onClick={() => setChangingPassword(true)}
+              className="inline-flex items-center gap-2 rounded-full border-2 border-garden-blush bg-card px-4 py-2 text-sm font-semibold text-secondary transition-colors hover:bg-garden-blush/30"
+            >
+              <KeyRound className="size-4" />
+              Alterar senha
             </button>
             <form action={logout}>
               <button
@@ -230,6 +241,8 @@ export function GuestPanel({ rsvps, loadError }: { rsvps: Rsvp[]; loadError: str
           )}
         </section>
       </div>
+
+      {changingPassword && <PasswordDialog onClose={() => setChangingPassword(false)} />}
 
       {editing && (
         <EditDialog

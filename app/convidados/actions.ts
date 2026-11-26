@@ -1,7 +1,14 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { clearAdminSession, isAdmin, passwordMatches, setAdminSession } from "@/lib/admin-auth"
+import {
+  changeAdminPassword,
+  clearAdminSession,
+  isAdmin,
+  MIN_PASSWORD_LENGTH,
+  passwordMatches,
+  setAdminSession,
+} from "@/lib/admin-auth"
 import { deleteRsvpRow, updateRsvpRow } from "@/lib/db"
 import { readRsvpForm } from "@/lib/rsvp"
 
@@ -9,7 +16,7 @@ export type LoginState = { error?: string }
 
 export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const password = String(formData.get("password") ?? "")
-  if (!passwordMatches(password)) {
+  if (!(await passwordMatches(password))) {
     // pequena pausa para dificultar tentativas em sequência
     await new Promise((r) => setTimeout(r, 800))
     return { error: "Senha incorreta." }
@@ -57,4 +64,35 @@ export async function deleteRsvp(id: string): Promise<ActionResult> {
   }
   revalidatePath("/convidados")
   return { ok: true }
+}
+
+export type PasswordState = { status: "idle" | "success" | "error"; message?: string }
+
+export async function changePassword(_prev: PasswordState, formData: FormData): Promise<PasswordState> {
+  if (!(await isAdmin())) return { status: "error", message: "Sessão expirada. Entre novamente." }
+
+  const current = String(formData.get("current_password") ?? "")
+  const next = String(formData.get("new_password") ?? "")
+  const confirm = String(formData.get("confirm_password") ?? "")
+
+  if (!(await passwordMatches(current))) {
+    await new Promise((r) => setTimeout(r, 800))
+    return { status: "error", message: "A senha atual está incorreta." }
+  }
+  if (next.length < MIN_PASSWORD_LENGTH) {
+    return { status: "error", message: `A nova senha precisa ter pelo menos ${MIN_PASSWORD_LENGTH} caracteres.` }
+  }
+  if (next.length > 200) return { status: "error", message: "A nova senha é longa demais." }
+  if (next !== confirm) return { status: "error", message: "A confirmação não é igual à nova senha." }
+  if (next === current) return { status: "error", message: "A nova senha é igual à atual." }
+
+  try {
+    await changeAdminPassword(next)
+  } catch (error) {
+    console.error("Password change error:", error)
+    return { status: "error", message: "Não foi possível salvar a nova senha. Tente novamente." }
+  }
+  // Renova o login deste aparelho; os outros aparelhos são desconectados.
+  await setAdminSession()
+  return { status: "success", message: "Senha alterada! Use a nova senha nos próximos acessos." }
 }

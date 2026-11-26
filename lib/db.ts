@@ -69,3 +69,38 @@ export async function deleteRsvpRow(id: string) {
   await ensureTable()
   await sql()`DELETE FROM rsvps WHERE id = ${id}`
 }
+
+// ---------- Configurações do painel (senha alterada pelo painel) ----------
+
+let settingsReady: Promise<unknown> | null = null
+function ensureSettingsTable() {
+  settingsReady ??= Promise.resolve(
+    sql()`
+    CREATE TABLE IF NOT EXISTS admin_settings (
+      key text PRIMARY KEY,
+      value text NOT NULL,
+      updated_at timestamptz NOT NULL DEFAULT now()
+    )
+  `,
+  ).catch((e) => {
+    settingsReady = null
+    throw e
+  })
+  return settingsReady
+}
+
+export async function getAdminPasswordHash(): Promise<string | null> {
+  if (!process.env.DATABASE_URL) return null
+  await ensureSettingsTable()
+  const rows = await sql()`SELECT value FROM admin_settings WHERE key = 'password_hash'`
+  return rows.length ? String((rows[0] as Record<string, unknown>).value) : null
+}
+
+export async function setAdminPasswordHash(hash: string) {
+  await ensureSettingsTable()
+  await sql()`
+    INSERT INTO admin_settings (key, value, updated_at)
+    VALUES ('password_hash', ${hash}, now())
+    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()
+  `
+}
