@@ -1,0 +1,197 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Garden accent colors */
+  --color-garden-rose: var(--garden-rose);
+  --color-garden-deeprose: var(--garden-deeprose);
+  --color-garden-blush: var(--garden-blush);
+  --color-garden-lilac: var(--garden-lilac);
+  --color-garden-sage: var(--garden-sage);
+  --color-garden-leaf: var(--garden-leaf);
+  --color-garden-butter: var(--garden-butter);
+  --color-garden-bark: var(--garden-bark);
+
+  --font-sans: var(--font-lora), 'Lora Fallback', Georgia, serif;
+  --font-display: var(--font-dm-serif), 'DM Serif Display Fallback', Georgia, serif;
+  --font-script: var(--font-great-vibes), 'Great Vibes Fallback', cursive;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 1.25rem;
+
+  /* papel aquarelado */
+  --background: #faf6f5;
+  --foreground: #5b4a36;
+
+  --card: #fffdfc;
+  --card-foreground: #5b4a36;
+
+  --popover: #fffdfc;
+  --popover-foreground: #5b4a36;
+
+  /* rosa do convite */
+  --primary: #d4609a;
+  --primary-foreground: #fffdfc;
+
+  /* marrom das letras */
+  --secondary: #6e5a3e;
+  --secondary-foreground: #fffaf3;
+
+  --muted: #f6e9ee;
+  --muted-foreground: #8a7763;
+
+  /* lilás das florzinhas */
+  --accent: #9c7fc9;
+  --accent-foreground: #fffdfc;
+
+  --destructive: #c2413b;
+  --destructive-foreground: #fffdfc;
+
+  --border: #efdde4;
+  --input: #ead9df;
+  --ring: #d4609a;
+
+  --garden-rose: #d4609a;
+  --garden-deeprose: #b5477c;
+  --garden-blush: #f4c6d8;
+  --garden-lilac: #b9a2dc;
+  --garden-sage: #9db596;
+  --garden-leaf: #5f7f58;
+  --garden-butter: #f3e2b3;
+  --garden-bark: #6e5a3e;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* fundo de papel com manchas de aquarela */
+.paper-wash {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 10% 0%, rgb(244 198 216 / 0.45), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 95% 30%, rgb(185 162 220 / 0.22), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 0% 85%, rgb(157 181 150 / 0.18), transparent 70%);
+}
+
+@keyframes flutter {
+  0%, 100% { transform: translate(0, 0) rotate(var(--tilt, 0deg)); }
+  25% { transform: translate(6px, -14px) rotate(calc(var(--tilt, 0deg) + 8deg)); }
+  50% { transform: translate(-4px, -22px) rotate(calc(var(--tilt, 0deg) - 4deg)); }
+  75% { transform: translate(-8px, -8px) rotate(calc(var(--tilt, 0deg) + 6deg)); }
+}
+.flutter {
+  animation: flutter 4.5s ease-in-out infinite;
+}
+
+/* 1. bater de asas */
+@keyframes flap {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.3); }
+}
+.wing {
+  transform-box: view-box;
+  transform-origin: 32px 26px;
+  animation: flap var(--flap, 0.32s) ease-in-out infinite alternate;
+}
+
+/* 2. voo pela tela */
+@keyframes fly-a {
+  0% { transform: translate(-12vw, 72vh) rotate(60deg); }
+  25% { transform: translate(22vw, 48vh) rotate(40deg); }
+  50% { transform: translate(48vw, 62vh) rotate(100deg); }
+  75% { transform: translate(78vw, 30vh) rotate(45deg); }
+  100% { transform: translate(112vw, 40vh) rotate(80deg); }
+}
+@keyframes fly-b {
+  0% { transform: translate(112vw, 18vh) rotate(-70deg); }
+  30% { transform: translate(70vw, 34vh) rotate(-100deg); }
+  60% { transform: translate(36vw, 14vh) rotate(-55deg); }
+  100% { transform: translate(-14vw, 30vh) rotate(-85deg); }
+}
+@keyframes fly-c {
+  0% { transform: translate(8vw, 110vh) rotate(15deg); }
+  35% { transform: translate(28vw, 70vh) rotate(30deg); }
+  65% { transform: translate(14vw, 36vh) rotate(-20deg); }
+  100% { transform: translate(40vw, -12vh) rotate(25deg); }
+}
+@keyframes fly-d {
+  0% { transform: translate(94vw, 110vh) rotate(-20deg); }
+  40% { transform: translate(70vw, 64vh) rotate(-35deg); }
+  70% { transform: translate(86vw, 34vh) rotate(15deg); }
+  100% { transform: translate(60vw, -12vh) rotate(-25deg); }
+}
+.fly {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* 3. revoada na abertura */
+@keyframes burst {
+  0% { transform: translate(-50%, -50%) scale(0.3) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  70% { opacity: 1; }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--s, 1.2)) rotate(var(--r, 0deg));
+    opacity: 0;
+  }
+}
+.burst-butterfly {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  animation: burst var(--d, 1.8s) cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.burst-layer:not([data-active]) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flutter, .wing { animation: none; }
+  .fly-layer, .burst-layer { display: none; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  .paper-wash { background: #fff !important; }
+}
