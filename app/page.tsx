@@ -4,6 +4,7 @@ import { RsvpForm } from "@/components/rsvp-form"
 import { Butterfly, FloatingDecorations, FlyingButterflies } from "@/components/decorations"
 import { InvitationCard } from "@/components/invitation-card"
 import { OpeningScreen } from "@/components/opening-screen"
+import { MusicPlayer } from "@/components/music-player"
 
 const LOCAL_NOME = "Buffet Só Folia"
 const FLOWER_MASK: React.CSSProperties = {
@@ -43,6 +44,7 @@ export default function Page() {
   return (
     <main className="paper-wash relative min-h-screen overflow-hidden">
       <OpeningScreen />
+      <MusicPlayer />
       <FlyingButterflies />
       <FloatingDecorations />
 

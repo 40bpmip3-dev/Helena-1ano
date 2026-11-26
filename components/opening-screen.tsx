@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Flower } from "lucide-react"
 import { Butterfly, ButterflyBurst } from "@/components/decorations"
+import { playInviteMusic } from "@/components/music-player"
 
 /**
  * Tela de abertura (como o início do vídeo): "Convite especial", a placa do
@@ -27,6 +28,7 @@ export function OpeningScreen() {
   if (state === "gone") return null
 
   function open() {
+    playInviteMusic() // precisa ser chamado direto no toque, senão o celular bloqueia o som
     setState("opening")
     window.setTimeout(() => setState("burst"), 900)
     window.setTimeout(() => setState("gone"), 2200)
